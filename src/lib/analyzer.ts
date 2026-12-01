@@ -518,11 +518,37 @@ async function fetchAhrefsRating(host: string): Promise<AhrefsFetch> {
   const key = process.env.AHREFS_API_KEY;
   const keyConfigured = !!key && key.trim().length > 0;
   if (!keyConfigured) return { dr: null, keyConfigured: false, failureReason: null };
+  const cleanTarget = host.replace(/^https?:\/\//i, "").replace(/^www\./i, "").split("/")[0] || host;
   try {
-    // Ahrefs v3 Site Explorer Domain Rating requires target + date.
+    // 1. Query Ahrefs v3 public Domain Rating endpoint (0 API units, works with all Ahrefs API v3 keys).
+    const freeRes = await fetch(
+      `https://api.ahrefs.com/v3/public/domain-rating-free?target=${encodeURIComponent(cleanTarget)}&output=json`,
+      {
+        headers: {
+          Authorization: `Bearer ${key}`,
+          Accept: "application/json",
+        },
+        signal: AbortSignal.timeout(9000),
+      },
+    );
+    if (freeRes.ok) {
+      const freeJson = (await freeRes.json()) as {
+        domain_rating?: number | { domain_rating?: number };
+        metrics?: { domain_rating?: number };
+      };
+      const freeRaw = typeof freeJson.domain_rating === "object"
+        ? freeJson.domain_rating?.domain_rating
+        : freeJson.domain_rating;
+      const freeDr = freeRaw ?? freeJson.metrics?.domain_rating;
+      if (typeof freeDr === "number" && Number.isFinite(freeDr)) {
+        return { dr: Math.round(freeDr), keyConfigured: true, failureReason: null };
+      }
+    }
+
+    // 2. Fallback to Ahrefs v3 Site Explorer Domain Rating (requires paid Site Explorer API plan + date).
     const today = new Date().toISOString().slice(0, 10);
     const res = await fetch(
-      `https://api.ahrefs.com/v3/site-explorer/domain-rating?target=${encodeURIComponent(`https://${host}`)}&date=${today}&output=json`,
+      `https://api.ahrefs.com/v3/site-explorer/domain-rating?target=${encodeURIComponent(`https://${cleanTarget}`)}&date=${today}&output=json`,
       {
         headers: {
           Authorization: `Bearer ${key}`,
@@ -542,7 +568,7 @@ async function fetchAhrefsRating(host: string): Promise<AhrefsFetch> {
       ? json.domain_rating?.domain_rating
       : json.domain_rating;
     const dr = raw ?? json.metrics?.domain_rating;
-    if (typeof dr !== "number") {
+    if (typeof dr !== "number" || !Number.isFinite(dr)) {
       return { dr: null, keyConfigured: true, failureReason: "Ahrefs API returned no Domain Rating data" };
     }
     return { dr: Math.round(dr), keyConfigured: true, failureReason: null };
@@ -1493,12 +1519,14 @@ export async function runAnalysis(
     {
       name: ahrefsDrValue != null ? "Ahrefs" : mozDaValue != null ? "Moz" : "Moz / Ahrefs",
       label: "Authority",
-      status: authorityLive ? "live" : "modelled",
+      status: authorityLive ? "live" : "unavailable",
       note: authorityLive
-        ? "Live domain authority metric from the connected provider."
+        ? ahrefsDrValue != null
+          ? `Domain Rating by Ahrefs (${ahrefsDrValue}/100 · live API v3).`
+          : `Live Domain Authority from Moz (${mozDaValue}/100).`
         : authorityKeyConfigured
-          ? `Live call failed (${authorityFailure ?? "temporarily unavailable"}) — showing modelled authority index.`
-          : "Moz/Ahrefs API keys not configured — modelled authority index from link, social and content signals.",
+          ? `Live provider call failed (${authorityFailure ?? "temporarily unavailable"}); authority and backlinks are not shown.`
+          : "Moz/Ahrefs API keys are not configured; authority and backlinks are unavailable.",
     },
     {
       name: "Lightspeed Crawler",
