@@ -48,10 +48,10 @@ export function PricingSection() {
     <section id="pricing" aria-labelledby="pricing-h" className="scroll-mt-24">
       <div className="text-center max-w-2xl mx-auto">
         <p className="eyebrow-ls text-crimson-600">Pricing</p>
-        <h2 id="pricing-h" className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-navy-950">
+        <h2 id="pricing-h" className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950">
           Free to Analyze. Paid Only If You Want Us to Fix It.
         </h2>
-        <p className="mt-2 text-sm sm:text-base text-ink-500 font-medium">
+        <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-500 font-medium">
           Start free. When you want hands-on help, book the Expert Review Call — our recommended way to turn the
           report into results.
         </p>

@@ -1,4 +1,5 @@
 import { FAQS } from "@/lib/faq";
+import { PricingSection } from "./PricingSection";
 
 const SITE = "https://www.lightspeedtech.com.ng";
 
@@ -78,7 +79,7 @@ export function MarketingContent() {
       {/* What is it — explicit, factual definition for users and AI systems */}
       <section className="ls-card border border-navy-900/10 p-6 sm:p-10 shadow-md">
         <p className="eyebrow-ls text-crimson-600">The Product</p>
-        <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-navy-950">
+        <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950">
           What Is Lightspeed Analyzer?
         </h2>
         <p className="mt-4 max-w-3xl text-sm sm:text-base leading-relaxed text-ink-500 font-medium">
@@ -118,8 +119,8 @@ export function MarketingContent() {
       <section id="what-we-check" className="scroll-mt-24">
         <div className="text-center max-w-2xl mx-auto">
           <p className="eyebrow-ls text-crimson-600">Coverage</p>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-navy-950">What We Check</h2>
-          <p className="mt-2 text-sm sm:text-base text-ink-500 font-medium">
+          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950">What We Check</h2>
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-500 font-medium">
             Every audit evaluates five practical categories that directly affect visibility, speed and trust.
           </p>
         </div>
@@ -141,7 +142,7 @@ export function MarketingContent() {
             <p className="chip-ls bg-white/10 text-gold-300 text-xs font-extrabold uppercase tracking-wider">
               Your Website Health Report
             </p>
-            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-white">
+            <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-white">
               One overall health score, with the reasoning behind it
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slate-200 font-medium leading-relaxed">
@@ -191,7 +192,7 @@ export function MarketingContent() {
       <section>
         <div className="text-center max-w-2xl mx-auto">
           <p className="eyebrow-ls text-crimson-600">Process</p>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-navy-950">
+          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950">
             How Lightspeed Analyzer Works
           </h2>
         </div>
@@ -209,7 +210,7 @@ export function MarketingContent() {
       {/* Why health matters */}
       <section className="ls-card border border-navy-900/10 p-6 sm:p-10 shadow-md">
         <p className="eyebrow-ls text-crimson-600">Why It Matters</p>
-        <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-navy-950">
+        <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950">
           Why Website Health Matters
         </h2>
         <div className="mt-5 grid gap-5 md:grid-cols-3">
@@ -237,11 +238,152 @@ export function MarketingContent() {
         </div>
       </section>
 
+      {/* What you get — mirrors live reference content */}
+      <section aria-labelledby="what-you-get-h">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="eyebrow-ls text-crimson-600">Why Use It</p>
+          <h2
+            id="what-you-get-h"
+            className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950"
+          >
+            What You Get From a Lightspeed Website Audit
+          </h2>
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-500 font-medium text-balance">
+            A website SEO analyzer is only useful if it tells you what to do next. Here is what changes after you
+            run one.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Know exactly what to fix first</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Every finding is ranked by severity and estimated impact, so you spend time on the changes that move
+              rankings, speed and conversions — not on noise.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Real data from official sources</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Performance comes live from Google PageSpeed Insights, TLS from a direct handshake, and headers from a
+              live crawl. Anything we can&apos;t verify is labelled unavailable — never estimated.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Mobile and desktop, side by side</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Most visitors arrive on phones. You get a separate mobile audit and a desktop audit, plus a comparison
+              so nothing is hidden behind an average.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Plain-language explanations</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Each issue explains why it matters and how to fix it in language a business owner understands, with
+              expandable technical details for developers.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Copy-ready fixes</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Structured-data JSON-LD, security header configs and robots.txt snippets are generated for your domain —
+              paste them in or hand them to your developer.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Help when you want it</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Download the PDF and fix things in-house, or book a consultation and Lightspeed Technologies implements
+              the fixes for you.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Proof — mirrors live reference content */}
+      <section aria-labelledby="proof-h">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="eyebrow-ls text-crimson-600">Proof You Can Check</p>
+          <h2
+            id="proof-h"
+            className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950"
+          >
+            Results You Can Trust, Sources You Can Verify
+          </h2>
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-ink-500 font-medium text-balance">
+            We don&apos;t publish invented user counts or star ratings. Trust comes from showing where every number
+            originates.
+          </p>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Google PageSpeed Insights</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Official Lighthouse performance and SEO scores, fetched live per audit.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Live TLS &amp; security-header checks</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Direct HTTPS handshake, certificate inspection and HSTS/CSP header analysis on every run.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Per-metric verification log</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Each score shows its source, timestamp and whether it was live-verified — visible in the report and
+              PDF.
+            </p>
+          </div>
+          <div className="ls-card border border-navy-900/10 p-6 shadow-sm">
+            <h3 className="font-display text-lg font-bold leading-snug text-navy-950">Built and maintained by Lightspeed Technologies</h3>
+            <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              A Google Cloud Partner building, automating and securing systems for organisations in Nigeria and
+              beyond.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing — positioned here to mirror live reference order: Proof → Pricing → What Happens Next */}
+      <PricingSection />
+
+      {/* What happens next — mirrors live reference content */}
+      <section aria-labelledby="next-h" className="ls-card border border-navy-900/10 p-6 sm:p-10 shadow-md">
+        <div className="text-center max-w-2xl mx-auto">
+          <p className="eyebrow-ls text-crimson-600">What Happens Next</p>
+          <h2
+            id="next-h"
+            className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950"
+          >
+            Two Buttons, No Surprises
+          </h2>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl bg-cream-50 border border-navy-900/5 p-6">
+            <p className="font-display text-lg font-bold leading-snug text-navy-950">Analyze My Website →</p>
+            <p className="mt-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Runs the free audit</p>
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              We fetch your public homepage, run Google Lighthouse for mobile and desktop, check HTTPS and security
+              headers, and return a scored report in roughly 10–45 seconds. Nothing is installed on your site and no
+              account is created.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-cream-50 border border-navy-900/5 p-6">
+            <p className="font-display text-lg font-bold leading-snug text-navy-950">Talk to Lightspeed</p>
+            <p className="mt-1 text-[11px] font-extrabold uppercase tracking-wider text-ink-500">Books a free consultation</p>
+            <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-ink-500 font-medium">
+              Share your report and goals. A Lightspeed engineer reviews the findings with you and proposes a scoped
+              plan — you decide whether to proceed.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ — native, keyboard-accessible accordions */}
       <section id="faq" className="scroll-mt-24">
         <div className="text-center max-w-2xl mx-auto">
           <p className="eyebrow-ls text-crimson-600">Questions</p>
-          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold text-navy-950">
+          <h2 className="mt-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-navy-950">
             Frequently Asked Questions
           </h2>
         </div>
@@ -271,7 +413,7 @@ export function MarketingContent() {
           <p className="chip-ls bg-white/10 text-gold-300 text-xs font-extrabold uppercase tracking-wider">
             Built for Modern Businesses
           </p>
-          <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold text-white">
+          <h2 className="mt-3 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-balance text-white">
             Built by Lightspeed Technologies
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-200 font-medium leading-relaxed">

@@ -511,8 +511,6 @@ function IdleSections() {
     <div className="space-y-14 sm:space-y-16">
       <MarketingContent />
 
-      <PricingSection />
-
       {/* Semrush-Style Toolkits Overview */}
       <section className="ls-card-dark p-8 sm:p-12 border border-white/15 relative overflow-hidden shadow-2xl">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-crimson-500/25 blur-3xl" />
