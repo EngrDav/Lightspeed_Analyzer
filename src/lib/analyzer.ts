@@ -275,55 +275,128 @@ interface PsiFetch {
   failureReason: string | null;
 }
 
-async function fetchPageSpeed(url: string, strategy: AuditStrategy): Promise<PsiFetch> {
-  const key = process.env.PAGESPEED_API_KEY ?? process.env.GOOGLE_PAGESPEED_API_KEY ?? "";
-  const keyConfigured = key.trim().length > 0;
-  // Use the requested device profile — previously this was hardcoded to mobile.
+const psiCache = new Map<string, { expires: number; value: PsiFetch }>();
+const inFlightCrawls = new Map<string, Promise<{ facts: PageFacts; html: string; reachable: boolean }>>();
+
+function crawlSiteShared(url: string): Promise<{ facts: PageFacts; html: string; reachable: boolean }> {
+  const existing = inFlightCrawls.get(url);
+  if (existing) return existing;
+  const promise = crawlSite(url).finally(() => {
+    setTimeout(() => inFlightCrawls.delete(url), 15_000);
+  });
+  inFlightCrawls.set(url, promise);
+  return promise;
+}
+
+async function fetchPageSpeedOnce(
+  targetUrl: string,
+  strategy: AuditStrategy,
+  key: string,
+  categoriesQuery: string,
+  timeoutMs: number,
+): Promise<{ res: Response | null; json: Record<string, unknown> | null; timedOut: boolean }> {
   const endpoint = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(
-    url,
-  )}&strategy=${strategy}&category=performance&category=seo&category=accessibility&category=best-practices${
-    key ? `&key=${key}` : ""
-  }`;
+    targetUrl,
+  )}&strategy=${strategy}&${categoriesQuery}${key ? `&key=${encodeURIComponent(key)}` : ""}`;
   try {
-    // Lighthouse regularly takes 20–45 seconds for multi-category audits.
-    // Keep this below the route's 60-second ceiling while allowing accurate live results.
-    const res = await fetch(endpoint, { signal: AbortSignal.timeout(55000) });
-    if (!res.ok) {
-      const reason =
-        res.status === 429
-          ? "Google PageSpeed daily quota exceeded"
-          : res.status === 400
-            ? "PageSpeed rejected the request (invalid key or URL)"
-            : `PageSpeed API returned HTTP ${res.status}`;
-      return { data: null, keyConfigured, ok: false, failureReason: reason };
-    }
-    const json = (await res.json()) as {
-      lighthouseResult?: {
-        categories?: Record<string, { score: number | null }>;
-        audits?: Record<string, { numericValue?: number; displayValue?: string }>;
-      };
-    };
-    const categories = json.lighthouseResult?.categories ?? {};
-    const audits = json.lighthouseResult?.audits ?? {};
-    const data: PsiResult = {
-      performance:
-        categories.performance?.score != null ? Math.round(categories.performance.score * 100) : undefined,
-      seo: categories.seo?.score != null ? Math.round(categories.seo.score * 100) : undefined,
-      accessibility:
-        categories.accessibility?.score != null ? Math.round(categories.accessibility.score * 100) : undefined,
-      bestPractices:
-        categories["best-practices"]?.score != null
-          ? Math.round(categories["best-practices"].score * 100)
-          : undefined,
-      lcp: audits["largest-contentful-paint"]?.numericValue,
-      cls: audits["cumulative-layout-shift"]?.numericValue,
-      tbt: audits["total-blocking-time"]?.numericValue,
-      fcp: audits["first-contentful-paint"]?.numericValue,
-    };
-    return { data, keyConfigured, ok: data.performance != null, failureReason: null };
+    const res = await fetch(endpoint, { signal: AbortSignal.timeout(timeoutMs) });
+    const json = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+    return { res, json, timedOut: false };
   } catch {
+    return { res: null, json: null, timedOut: true };
+  }
+}
+
+async function fetchPageSpeed(
+  url: string,
+  strategy: AuditStrategy,
+  fallbackUrl?: string,
+): Promise<PsiFetch> {
+  const key = (process.env.PAGESPEED_API_KEY ?? process.env.GOOGLE_PAGESPEED_API_KEY ?? "").trim();
+  const keyConfigured = key.length > 0;
+  const cacheKey = `${strategy}:${url}`;
+  const cached = psiCache.get(cacheKey);
+  if (cached && cached.expires > Date.now()) {
+    return cached.value;
+  }
+
+  // Request only performance + seo (the two categories used by the report).
+  // Requesting all 4 categories doubles Google Lighthouse runtime and triggers transient 500s.
+  let attempt = await fetchPageSpeedOnce(
+    url,
+    strategy,
+    key,
+    "category=performance&category=seo",
+    38_000,
+  );
+
+  // If Google Lighthouse returned a transient 5xx/400 or timed out, retry once after a short backoff
+  // using the fallback URL (if different) and performance-only to guarantee a fast completion.
+  if (!attempt.res || !attempt.res.ok) {
+    const status = attempt.res?.status ?? 0;
+    if (attempt.timedOut || status >= 500 || status === 400 || status === 429) {
+      await new Promise((r) => setTimeout(r, 1200));
+      const retryUrl = fallbackUrl && fallbackUrl !== url ? fallbackUrl : url;
+      attempt = await fetchPageSpeedOnce(
+        retryUrl,
+        strategy,
+        key,
+        "category=performance&category=seo",
+        25_000,
+      );
+    }
+  }
+
+  if (!attempt.res) {
     return { data: null, keyConfigured, ok: false, failureReason: "PageSpeed API timed out" };
   }
+
+  if (!attempt.res.ok) {
+    const apiErr = (attempt.json?.error as { message?: string } | undefined)?.message;
+    const reason =
+      attempt.res.status === 429
+        ? "Google PageSpeed quota exceeded"
+        : attempt.res.status === 400
+          ? apiErr || "PageSpeed rejected the request (invalid key or URL)"
+          : apiErr
+            ? `PageSpeed API HTTP ${attempt.res.status}: ${apiErr.slice(0, 90)}`
+            : `PageSpeed API returned HTTP ${attempt.res.status}`;
+    return { data: null, keyConfigured, ok: false, failureReason: reason };
+  }
+
+  const lh = (attempt.json as {
+    lighthouseResult?: {
+      categories?: Record<string, { score: number | null }>;
+      audits?: Record<string, { numericValue?: number; displayValue?: string }>;
+    };
+  } | null)?.lighthouseResult;
+  const categories = lh?.categories ?? {};
+  const audits = lh?.audits ?? {};
+  const data: PsiResult = {
+    performance:
+      categories.performance?.score != null ? Math.round(categories.performance.score * 100) : undefined,
+    seo: categories.seo?.score != null ? Math.round(categories.seo.score * 100) : undefined,
+    accessibility:
+      categories.accessibility?.score != null ? Math.round(categories.accessibility.score * 100) : undefined,
+    bestPractices:
+      categories["best-practices"]?.score != null
+        ? Math.round(categories["best-practices"].score * 100)
+        : undefined,
+    lcp: audits["largest-contentful-paint"]?.numericValue,
+    cls: audits["cumulative-layout-shift"]?.numericValue,
+    tbt: audits["total-blocking-time"]?.numericValue,
+    fcp: audits["first-contentful-paint"]?.numericValue,
+  };
+  const result: PsiFetch = {
+    data,
+    keyConfigured,
+    ok: data.performance != null,
+    failureReason: data.performance != null ? null : "PageSpeed returned no performance score",
+  };
+  if (result.ok) {
+    psiCache.set(cacheKey, { expires: Date.now() + 5 * 60_000, value: result });
+  }
+  return result;
 }
 
 async function fetchSslGrade(host: string): Promise<{ grade: string | null; live: boolean }> {
@@ -1423,9 +1496,14 @@ export async function runAnalysis(
   }
   const started = Date.now();
 
-  const [crawl, psiFetch, ssl, mozFetch, ahrefsFetch, tls] = await Promise.all([
-    crawlSite(url),
-    fetchPageSpeed(url, strategy),
+  // Step 1: Run the lightweight HTML crawl first (deduplicated across mobile+desktop)
+  // so our crawler finishes before Google Lighthouse hits the origin and so we can pass
+  // the resolved post-redirect finalUrl to PageSpeed Insights.
+  const crawl = await crawlSiteShared(url);
+  const resolvedTargetUrl = crawl.reachable && crawl.facts.finalUrl ? crawl.facts.finalUrl : url;
+
+  const [psiFetch, ssl, mozFetch, ahrefsFetch, tls] = await Promise.all([
+    fetchPageSpeed(resolvedTargetUrl, strategy, url),
     fetchSslGrade(providerHost),
     fetchMozMetrics(providerHost),
     fetchAhrefsRating(providerHost),
@@ -1436,7 +1514,13 @@ export async function runAnalysis(
   const mozDaValue = mozFetch.da;
   const ahrefsDrValue = ahrefsFetch.dr;
 
-  const { facts, reachable } = crawl;
+  const reachable = crawl.reachable;
+  const facts: PageFacts = {
+    ...crawl.facts,
+    securityHeaders: [...crawl.facts.securityHeaders],
+    missingSecurityHeaders: [...crawl.facts.missingSecurityHeaders],
+    socialLinks: [...crawl.facts.socialLinks],
+  };
   if (reachable) {
     await probeDiscovery(facts, url);
   }

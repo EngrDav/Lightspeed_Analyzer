@@ -1750,7 +1750,9 @@
     // No polling, no automatic retry loop, no duplicate request amplification.
     Promise.allSettled([
       requestProfile(target, "mobile", ctrl),
-      requestProfile(target, "desktop", ctrl)
+      new Promise(function (r) { setTimeout(r, 800); }).then(function () {
+        return requestProfile(target, "desktop", ctrl);
+      })
     ])
       .then(function (settled) {
         var mobile = settled[0].status === "fulfilled" ? settled[0].value : null;

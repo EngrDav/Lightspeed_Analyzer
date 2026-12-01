@@ -88,11 +88,13 @@ export function AnalyzerApp() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ url: value, strategy: "mobile" }),
         }),
-        fetch("/api/analyze", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: value, strategy: "desktop" }),
-        }),
+        new Promise((resolve) => setTimeout(resolve, 800)).then(() =>
+          fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: value, strategy: "desktop" }),
+          }),
+        ),
       ]);
 
       const mobileData = (await mobileRes.json()) as AnalysisResult & { error?: string };
