@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-briscolage), ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #071026;
+  --color-navy-900: #0a1630;
+  --color-navy-800: #0b1a3a;
+  --color-navy-700: #1a2a54;
+  --color-navy-500: #2c3d66;
+  --color-crimson-500: #c0392b;
+  --color-crimson-600: #9a2a20;
+  --color-gold-500: #c98a2b;
+  --color-violet-500: #7248b9;
+  --color-mint-500: #10b981;
+  --color-cream-50: #faf7f1;
+  --color-ink-500: #4a5568;
+
+  --radius-ls: 8px;
+
+  --shadow-ls: 0 18px 45px -22px rgba(10, 22, 48, 0.45);
+  --shadow-ls-lg: 0 32px 80px -30px rgba(10, 22, 48, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  /* Prevent any single wide element (tables, chips, code snippets) from
+     creating a sideways scroll on small phones. `clip` preserves sticky
+     positioning; `hidden` is the safe fallback. */
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  background-color: var(--color-cream-50);
+  color: var(--color-navy-950);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(192, 57, 43, 0.25);
+  color: #fff;
+}
+
+/* ---------- layout primitives ---------- */
+.ls-shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.ls-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #060e22;
+  background-image: url("/images/lightspeed-analyzer-hero.jpg");
+  background-position: center;
+  background-size: cover;
+}
+
+/* No pseudo-elements on .ls-hero — they caused invisible headings due to
+   z-index stacking. The hero background image is already dark enough. */
+.ls-hero::before {
+  display: none;
+}
+.ls-hero::after {
+  display: none;
+}
+
+.ls-card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 26, 58, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px rgba(10, 22, 48, 0.15), 0 2px 8px rgba(10, 22, 48, 0.05);
+}
+
+.ls-card-dark {
+  background: linear-gradient(160deg, #0d1e44 0%, #08122c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: var(--shadow-ls-lg);
+  color: #ffffff;
+}
+
+/* ---------- buttons (Elementor global button parity) ---------- */
+.btn-ls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 8px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  box-shadow: 0 10px 24px -14px rgba(10, 22, 48, 0.7);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-ls:focus-visible {
+  outline: 2px solid rgba(201, 138, 43, 0.9);
+  outline-offset: 3px;
+}
+
+.btn-ls-primary {
+  background: linear-gradient(120deg, #c0392b 0%, #9a2a20 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-ls-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 40px -16px rgba(192, 57, 43, 0.85),
+    0 0 0 1px rgba(201, 138, 43, 0.35);
+}
+
+.btn-ls-accent {
+  background: linear-gradient(120deg, #f0b45c 0%, #c98a2b 100%);
+  color: #071026;
+  font-weight: 800;
+}
+
+.btn-ls-accent:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 40px -16px rgba(201, 138, 43, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.btn-ls-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.btn-ls-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 18px 40px -20px rgba(114, 72, 185, 0.9);
+}
+
+.btn-ls-outline {
+  background: #ffffff;
+  border-color: rgba(11, 26, 58, 0.2);
+  color: var(--color-navy-950);
+}
+
+.btn-ls-outline:hover {
+  transform: translateY(-2px);
+  border-color: rgba(192, 57, 43, 0.6);
+  box-shadow: 0 18px 40px -22px rgba(192, 57, 43, 0.7);
+}
+
+.btn-ls:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- inputs ---------- */
+.field-ls {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(11, 26, 58, 0.2);
+  background: #ffffff;
+  padding: 0.9rem 1.1rem;
+  font-size: 1rem;
+  color: var(--color-navy-950);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field-ls::placeholder {
+  color: #838d9f;
+}
+
+.field-ls:focus {
+  outline: none;
+  border-color: rgba(114, 72, 185, 0.7);
+  box-shadow: 0 0 0 4px rgba(114, 72, 185, 0.18);
+}
+
+.field-ls-dark {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.field-ls-dark::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.field-ls-dark:focus {
+  border-color: rgba(240, 180, 92, 0.9);
+  box-shadow: 0 0 0 4px rgba(240, 180, 92, 0.25);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- typography & tokens ---------- */
+.eyebrow-ls {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffd782 0%, #ffffff 45%, #d8baff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+}
+
+.chip-ls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.gauge-ring {
+  transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ls-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.ls-scan::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 25%;
+  background: linear-gradient(180deg, transparent, rgba(201, 138, 43, 0.35), transparent);
+  animation: ls-scan 1.8s linear infinite;
+}
+
+@keyframes ls-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ls-pulse {
+  animation: ls-pulse 1.6s ease-in-out infinite;
+}
+
+/* ---------- Accessibility: focus, reduced motion, skip ---------- */
+:focus-visible {
+  outline: 3px solid rgba(192, 57, 43, 0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.chip-ls:focus-visible,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(201, 138, 43, 0.7);
+  outline-offset: 2px;
+}
+
+/* Respect users who prefer less motion: disable non-essential animation. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ls-scan::after,
+  .ls-pulse {
+    animation: none !important;
+  }
+}
+
+/* Visually-hidden but available to screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Native details/summary: hide default marker (we provide the +/× icon). */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

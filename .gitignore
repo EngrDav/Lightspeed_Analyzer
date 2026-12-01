@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# Next.js build output
+.next/
+out/
+dist/
+build/
+
+# Vercel
+.vercel
+
+# Environment variables — NEVER commit real secrets
+.env
+.env*.local
+.env.development.local
+.env.test.local
+.env.production.local
+# Keep .env.example tracked as the template
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Drizzle migrations output (keep if you use them, ignore local artifacts)
+# drizzle/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vercel.log
+
+# OS / editor
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test / QA artifacts
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+.qa/
+tmp/
