@@ -1,11 +1,10 @@
-"use server";
-
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 
 async function addWebsite(formData: FormData) {
+  "use server";
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
