@@ -75,6 +75,17 @@ body {
   display: none;
 }
 
+/* Homepage hero (reference design): dark navy gradient, no photo, soft
+   brand glows. Scoped so preview/report pages keep the classic .ls-hero. */
+.ls-hero-pro {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 520px at 88% 18%, rgba(192, 57, 43, 0.26), transparent 62%),
+    radial-gradient(700px 460px at 8% 92%, rgba(114, 72, 185, 0.2), transparent 66%),
+    linear-gradient(135deg, #050c1c 0%, #0a1630 48%, #0b1a3a 100%);
+}
+
 .ls-card {
   background: #ffffff;
   border: 1px solid rgba(11, 26, 58, 0.1);

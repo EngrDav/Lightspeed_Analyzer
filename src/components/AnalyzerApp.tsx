@@ -13,17 +13,10 @@ import { RollingLoader } from "./RollingLoader";
 import { MarketingContent } from "./MarketingContent";
 import { VerificationPanel } from "./VerificationPanel";
 import { PricingSection } from "./PricingSection";
-
-const EXAMPLES = [
-  { name: "semrush.com", desc: "SEO & Search Engine Intelligence" },
-  { name: "ahrefs.com", desc: "Backlink & Authority Platform" },
-  { name: "google.com", desc: "Global Search Engine Standard" },
-  { name: "example.com", desc: "Simple reference website" },
-];
+import { HeroSpeedometer } from "./HeroSpeedometer";
 
 export function AnalyzerApp() {
   const [url, setUrl] = useState("");
-  const [searchModel, setSearchModel] = useState<"domain" | "keywords" | "ai" | "competitors">("domain");
   const [results, setResults] = useState<AnalysisResult[]>([]);
   const [activeTab, setActiveTab] = useState<"mobile" | "desktop" | "compare" | "automate">("mobile");
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
@@ -134,180 +127,96 @@ export function AnalyzerApp() {
 
   return (
     <>
-      <section className="ls-hero">
-        <div className="ls-shell relative z-[2] py-12 px-1 sm:px-5 md:py-24">
-          <div className="mx-auto min-w-0 max-w-4xl text-center">
-            {/* Eyebrow badge — page starts here from Lightspeed Analyzer */}
-
-            <div className="inline-flex items-center gap-2 rounded-full bg-crimson-500 px-4 py-1.5 shadow-lg shadow-crimson-500/30">
-              <span className="text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.18em]">
+      <section className="ls-hero-pro">
+        <div className="ls-shell py-14 md:py-20 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+            <div className="min-w-0 text-center lg:text-left">
+              <span className="inline-flex items-center rounded-lg bg-crimson-500 px-5 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.18em] text-white shadow-lg shadow-crimson-500/30">
                 Lightspeed Analyzer
               </span>
-            </div>
 
-            {/* Headings — explicitly white with dark text-shadow for guaranteed contrast */}
-            <h1 className="font-display text-[2rem] leading-[1.2] sm:text-4xl md:text-[3.2rem] md:leading-[1.08] font-extrabold text-balance px-1"
-                style={{ color: "#ffffff", textShadow: "0 2px 16px rgba(0,0,0,0.8), 0 1px 4px rgba(0,0,0,0.6)" }}>
-              <span className="block">Analyze Your Website.</span>
-              <span className="mt-2 block"
-                    style={{ color: "#ffd782", textShadow: "0 2px 12px rgba(0,0,0,0.7), 0 0 40px rgba(201,138,43,0.35)" }}>
-                Find What Needs Fixing.
-              </span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-[1.75] sm:text-base md:leading-relaxed md:text-lg font-medium text-balance px-2"
-               style={{ color: "#c8d1e0", textShadow: "0 1px 8px rgba(0,0,0,0.7)" }}>
-              Run a powerful website SEO, performance, security and technical health check in minutes. Discover
-              what&apos;s holding your website back and get actionable recommendations to improve visibility, speed and
-              user experience.
-            </p>
+              <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-balance text-white sm:text-5xl lg:text-[3.5rem]">
+                Free Website SEO &amp; Performance Analyzer
+              </h1>
 
-            {/* Search Model Selector — fixed 2×2 grid on phones so it never overflows */}
-            <div className="mx-auto mt-8 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 p-1.5 rounded-2xl bg-navy-950/85 border border-white/20 max-w-2xl backdrop-blur-md shadow-2xl mx-2 sm:mx-auto">
-              {[
-                { id: "domain", label: "Domain Audit & Health", icon: "🌐" },
-                { id: "keywords", label: "Keyword & Intent Matrix", icon: "🔑" },
-                { id: "ai", label: "AI Search Visibility (GEO)", icon: "🤖" },
-                { id: "competitors", label: "Competitor Benchmarks", icon: "⚔️" },
-              ].map((model) => (
-                <button
-                  key={model.id}
-                  type="button"
-                  onClick={() => setSearchModel(model.id as typeof searchModel)}
-                  className={`flex min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 sm:px-3 py-2.5 sm:py-2 text-[10.5px] sm:text-xs font-bold leading-tight text-center whitespace-normal sm:whitespace-nowrap transition-all ${
-                    searchModel === model.id
-                      ? "bg-gradient-to-r from-gold-500 to-amber-600 text-navy-950 shadow-md sm:scale-[1.02]"
-                      : "text-slate-200 hover:text-white hover:bg-white/10"
-                  }`}
-                >
-                  <span className="shrink-0">{model.icon}</span>
-                  <span className="min-w-0">{model.label}</span>
-                </button>
-              ))}
-            </div>
-
-            <form
-              id="analyzer"
-              onSubmit={handleSubmit}
-              className="mx-auto mt-7 max-w-3xl px-1 sm:px-0"
-            >
-              <label className="sr-only" htmlFor="analyzer-url">Website URL</label>
-              {/* On mobile the pill stacks vertically; sm and up it is the inline white bar from the design */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3 rounded-[24px] sm:rounded-[28px] bg-white p-3 sm:p-3 shadow-[0_18px_50px_-12px_rgba(192,57,43,0.45)] ring-1 ring-white/60">
-                <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-                  {/* Magnifier icon */}
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-400 sm:h-12 sm:w-12">
-                    <svg viewBox="0 0 24 24" className="h-6 w-6 sm:h-8 sm:w-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                      <circle cx="11" cy="11" r="7" />
-                      <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                    </svg>
-                  </span>
-
-                  <input
-                    id="analyzer-url"
-                    type="text"
-                    inputMode="url"
-                    value={url}
-                    onChange={(e) => setUrl(e.target.value)}
-                    placeholder="Enter your website URL"
-                    className="min-w-0 w-full flex-1 bg-transparent px-1 py-1.5 text-base sm:text-lg text-slate-800 placeholder:text-slate-400 font-medium outline-none border-0 focus:ring-0 focus:outline-none"
-                    autoComplete="off"
-                    data-1p-ignore="true"
-                    data-lpignore="true"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-2 rounded-[18px] sm:rounded-[20px] px-5 py-4 sm:py-4 sm:px-9 text-base sm:text-xl font-extrabold text-white shadow-[0_10px_30px_-8px_rgba(192,57,43,0.8)] transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:hover:translate-y-0"
-                  style={{ background: "linear-gradient(120deg, #c0392b 0%, #a82d1c 100%)" }}
-                  disabled={state === "loading"}
-                >
-                  {state === "loading" ? (
-                    <span className="flex items-center gap-2">
-                      <span className="inline-block h-5 w-5 animate-spin rounded-full border-[2.5px] border-white/50 border-t-white" />
-                      Analyzing…
-                    </span>
-                  ) : (
-                    <>
-                      Analyze My Website
-                      <svg viewBox="0 0 24 24" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 px-2">
-              <a
-                href="#what-we-check"
-                className="inline-flex items-center gap-1.5 rounded-[18px] border border-white/30 bg-white/5 px-5 py-2.5 text-sm font-bold text-white transition hover:border-white/60 hover:bg-white/10"
-              >
-                See What We Check
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <polyline points="19 12 12 19 5 12" />
-                </svg>
-              </a>
-            </div>
-
-            <div className="mt-6 px-2">
-              <p className="text-xs font-semibold text-white mb-2.5">Try popular benchmarks:</p>
-              <div className="mx-auto grid max-w-lg grid-cols-3 gap-2">
-                {EXAMPLES.map((example) => (
-                  <button
-                    key={example.name}
-                    type="button"
-                    onClick={() => void analyze(example.name)}
-                    className="min-w-0 truncate rounded-full border border-white/30 bg-white/10 px-2 py-2 text-[10.5px] sm:text-xs font-semibold text-white transition hover:border-gold-400 hover:bg-white/20"
-                    title={example.desc}
-                  >
-                    {example.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {error ? (
-              <p className="mt-5 rounded-xl bg-crimson-600/30 border border-crimson-500/50 p-4 text-sm text-white font-bold shadow-lg" role="alert">
-                {error}
+              <p className="mt-5 font-display text-xl font-bold leading-snug text-[#f0b45c] sm:text-2xl lg:text-[1.65rem]">
+                Analyze Your Website. Find What Needs Fixing.
               </p>
-            ) : null}
-          </div>
 
-          <div className="mt-10 sm:mt-14 grid w-full min-w-0 gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-3">
-            {[
-              {
-                title: "Mobile Audit (5G Profile)",
-                copy: "Core Web Vitals, Largest Contentful Paint, Cumulative Layout Shift, and mobile payload measured under 5G mobile throttling.",
-                badge: "Mobile Speed",
-                badgeColor: "bg-crimson-500/30 text-crimson-200 border border-crimson-400/30",
-              },
-              {
-                title: "Desktop Audit (High-Bandwidth)",
-                copy: "High-bandwidth desktop Lighthouse performance, sub-second TTFB, enterprise TLS certificates, and HTTP security hardening.",
-                badge: "Desktop Power",
-                badgeColor: "bg-violet-500/30 text-violet-200 border border-violet-400/30",
-              },
-              {
-                title: "⚡ Automated Fix Suite",
-                copy: "Instant 1-click generators for Schema.org JSON-LD, Nginx/Apache security configs, AI-ready robots.txt, and optimized meta descriptions.",
-                badge: "1-Click Code",
-                badgeColor: "bg-gold-500/30 text-gold-200 border border-gold-400/30",
-              },
-            ].map((card) => (
-              <div key={card.title} className="min-w-0 rounded-2xl border border-white/20 bg-navy-950/70 p-5 sm:p-6 text-left backdrop-blur-md flex flex-col justify-between hover:border-gold-400/50 shadow-xl transition-all">
-                <div className="min-w-0">
-                  <span className={`chip-ls ${card.badgeColor} text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider mb-2`}>
-                    {card.badge}
-                  </span>
-                  <p className="font-display text-lg sm:text-xl font-bold text-white mt-2 leading-tight">{card.title}</p>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-200 font-medium break-words">{card.copy}</p>
+              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed font-medium text-slate-300 sm:text-lg lg:mx-0">
+                Run a free website SEO and performance check for your site. Lightspeed Analyzer reviews SEO, page
+                speed, mobile usability and user experience, then gives practical recommendations to improve
+                visibility and conversions.
+              </p>
+
+              <form id="analyzer" onSubmit={handleSubmit} className="mx-auto mt-8 max-w-xl lg:mx-0">
+                <label className="sr-only" htmlFor="analyzer-url">Website URL</label>
+                <div className="flex flex-col gap-3 rounded-[24px] bg-white p-3 shadow-[0_18px_50px_-12px_rgba(192,57,43,0.45)] ring-1 ring-white/60 sm:flex-row sm:items-center sm:gap-3 sm:rounded-[28px]">
+                  <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-slate-400 sm:h-12 sm:w-12">
+                      <svg viewBox="0 0 24 24" className="h-6 w-6 sm:h-8 sm:w-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <circle cx="11" cy="11" r="7" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                      </svg>
+                    </span>
+                    <input
+                      id="analyzer-url"
+                      type="text"
+                      inputMode="url"
+                      value={url}
+                      onChange={(e) => setUrl(e.target.value)}
+                      placeholder="Enter your website URL"
+                      className="min-w-0 w-full flex-1 bg-transparent px-1 py-1.5 text-base font-medium text-slate-800 outline-none placeholder:text-slate-400 focus:outline-none sm:text-lg"
+                      autoComplete="off"
+                      data-1p-ignore="true"
+                      data-lpignore="true"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={state === "loading"}
+                    className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-[18px] px-6 py-4 text-base font-extrabold text-white transition-all hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 disabled:hover:translate-y-0 sm:w-auto sm:rounded-[20px] sm:px-8 sm:text-lg"
+                    style={{ background: "linear-gradient(120deg, #c0392b 0%, #a82d1c 100%)", boxShadow: "0 10px 30px -8px rgba(192,57,43,0.8)" }}
+                  >
+                    {state === "loading" ? (
+                      <span className="flex items-center gap-2">
+                        <span className="inline-block h-5 w-5 animate-spin rounded-full border-[2.5px] border-white/50 border-t-white" />
+                        Analyzing…
+                      </span>
+                    ) : (
+                      <>
+                        Run my free analysis
+                        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </>
+                    )}
+                  </button>
                 </div>
+              </form>
+
+              <div className="mt-5 flex flex-wrap justify-center gap-3 lg:justify-start">
+                <a href="#what-we-check" className="btn-ls btn-ls-ghost">
+                  See what we check
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <polyline points="19 12 12 19 5 12" />
+                  </svg>
+                </a>
               </div>
-            ))}
+
+              {error ? (
+                <p className="mx-auto mt-6 max-w-xl rounded-xl border border-crimson-500/50 bg-crimson-600/30 p-4 text-sm font-bold text-white shadow-lg lg:mx-0" role="alert">
+                  {error}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="relative">
+              <HeroSpeedometer />
+            </div>
           </div>
         </div>
       </section>
