@@ -1,3 +1,8 @@
+export const metadata: Metadata = {
+  verification: {
+    google: "D7IHP7jxjXQJG330wPvS-4EUz0rnvmUQqE7_xk8vMGI",
+  },
+};
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Bricolage_Grotesque, Playfair_Display } from "next/font/google";
