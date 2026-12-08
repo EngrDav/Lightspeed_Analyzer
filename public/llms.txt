@@ -1,0 +1,8 @@
+# Lightspeed Analyzer
+
+Lightspeed Analyzer is a web-based tool from Lightspeed Technologies for checking website SEO, performance, security headers, technical health and AI-search readiness.
+
+Canonical page: https://analyzer.lightspeedtechng.com/
+Terms: https://analyzer.lightspeedtechng.com/terms/
+
+The analyzer provides automated indicators and recommendations. Results can vary by device, network, browser and the website tested. Review findings before making technical, security or business decisions.
