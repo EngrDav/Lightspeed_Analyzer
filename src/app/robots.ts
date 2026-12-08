@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://lightspeed-analyzer.vercel.app/sitemap.xml",
+    sitemap: "https://analyzer.lightspeedtechng.com/sitemap.xml",
   };
 }
