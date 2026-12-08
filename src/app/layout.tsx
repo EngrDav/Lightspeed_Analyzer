@@ -12,19 +12,80 @@ const DESCRIPTION = "Analyze your website's SEO, performance, security and techn
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: TITLE, template: "%s | Lightspeed Analyzer" },
+
+  title: {
+    default: TITLE,
+    template: "%s | Lightspeed Analyzer",
+  },
+
   description: DESCRIPTION,
+
   applicationName: "Lightspeed Analyzer",
-  keywords: ["website SEO analyzer", "website SEO checker", "website audit tool", "SEO audit tool", "website performance checker", "technical SEO audit", "website health checker", "SEO checker Nigeria", "Lightspeed Technologies"],
-  authors: [{ name: "Lightspeed Technologies" }],
+
+  keywords: [
+    "website SEO analyzer",
+    "website SEO checker",
+    "website audit tool",
+    "SEO audit tool",
+    "website performance checker",
+    "technical SEO audit",
+    "website health checker",
+    "SEO checker Nigeria",
+    "Lightspeed Technologies",
+  ],
+
+  authors: [
+    {
+      name: "Lightspeed Technologies",
+    },
+  ],
+
   creator: "Lightspeed Technologies",
+
   publisher: "Lightspeed Technologies",
-  alternates: { canonical: `${SITE}/` },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+
+  alternates: {
+    canonical: `${SITE}/`,
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+
+  verification: {
+    google: "D7IHP7jxjXQJG330wPvS-4EUz0rnvmUQqE7_xk8vMGI",
+  },
+
   category: "technology",
-  openGraph: { type: "website", url: `${SITE}/`, siteName: "Lightspeed Technologies", title: "Lightspeed Analyzer | Free Website SEO & Health Check", description: "Discover SEO, performance, security and technical issues affecting your website. Analyze your site and get actionable recommendations with Lightspeed Analyzer.", locale: "en_NG" },
-  twitter: { card: "summary_large_image", title: "Lightspeed Analyzer | Free Website SEO & Health Check", description: "Discover SEO, performance, security and technical issues affecting your website with actionable recommendations.", creator: "@lightspeedtech" },
-  icons: { icon: "/images/lightspeed-analyzer-hero.jpg" },
+
+  openGraph: {
+    type: "website",
+    url: `${SITE}/`,
+    siteName: "Lightspeed Technologies",
+    title: "Lightspeed Analyzer | Free Website SEO & Health Check",
+    description:
+      "Discover SEO, performance, security and technical issues affecting your website. Analyze your site and get actionable recommendations with Lightspeed Analyzer.",
+    locale: "en_NG",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Lightspeed Analyzer | Free Website SEO & Health Check",
+    description:
+      "Discover SEO, performance, security and technical issues affecting your website with actionable recommendations.",
+    creator: "@lightspeedtech",
+  },
+
+  icons: {
+    icon: "/images/lightspeed-analyzer-hero.jpg",
+  },
 };
 
 export const viewport = { width: "device-width", initialScale: 1, themeColor: "#0B1A3A", colorScheme: "light" };
