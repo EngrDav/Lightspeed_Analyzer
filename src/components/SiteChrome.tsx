@@ -6,9 +6,9 @@ export function SiteHeader() {
       <div className="mx-auto flex min-h-20 w-full max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <a href="https://lightspeedtechng.com" className="flex min-w-0 items-center" aria-label="Lightspeed Technologies home">
           <img
-            src="/lightspeed-logo.webp"
+            src="/images/lightspeed-logo.webp"
             alt="Lightspeed Technologies"
-            className="h-12 w-auto max-w-[190px] object-contain object-left sm:h-14 sm:max-w-[250px]"
+            className="h-14 w-auto max-w-[220px] object-contain object-left sm:h-16 sm:max-w-[280px]"
           />
         </a>
         <nav aria-label="Primary navigation" className="flex shrink-0 items-center">
