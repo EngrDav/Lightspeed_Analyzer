@@ -1,7 +1,7 @@
 # Lightspeed Analyzer — Premium SEO / Speed / Security Audit
 
 A full-stack, production-grade website analyzer for **Lightspeed Technologies**
-([lightspeedtechng.com](https://www.lightspeedtech.com.ng)).
+([lightspeedtechng.com](https://analyzer.lightspeedtechng.com).
 
 Live product: **https://lightspeed-analyzer.vercel.app/**
 
