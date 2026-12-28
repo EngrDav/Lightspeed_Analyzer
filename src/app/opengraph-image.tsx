@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+// Use the Node.js runtime so the generated image is not constrained by
+// Vercel's 1 MB Edge Function bundle limit.
+export const runtime = "nodejs";
 export const alt = "Lightspeed Analyzer — free website SEO, performance and security audit";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
